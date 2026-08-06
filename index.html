@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwan Mohamed Ahmed | Creative Media &amp; Content Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2545; --navy-2:#132F52; --navy-3:#1E4372;
+  --sky:#4C7FB5; --light-blue:#E9F1FB; --pale-blue:#F2F7FC; --soft-gray:#F5F6F8;
+  --white:#FFFFFF; --gold:#C6A15B; --gold-2:#AD8A48; --gold-soft:#EFE1C2;
+  --ink:#16233A; --slate:#5C6B7E; --slate-2:#8FA0B3; --border:#E3E9F1;
+  --shadow-sm:0 2px 10px rgba(11,37,69,.07); --shadow-md:0 10px 30px rgba(11,37,69,.12);
+  --shadow-lg:0 24px 70px rgba(11,37,69,.24);
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink); min-height:100vh; position:relative; overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, var(--light-blue), transparent 42%),
+    radial-gradient(circle at 88% 92%, var(--light-blue), transparent 42%),
+    var(--soft-gray);
+}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+::selection{background:var(--gold-soft)}
+.bg-pattern{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+/* ---------- HOME ---------- */
+#home{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.id-card{
+  position:relative; background:var(--white); border-radius:var(--r-lg); box-shadow:var(--shadow-lg);
+  width:100%; max-width:430px; padding:48px 38px 38px; text-align:center; border:1px solid var(--border);
+  animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.id-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:22px 22px 0 0;
+  background:linear-gradient(90deg,var(--navy),var(--sky) 55%,var(--gold));
+}
+.photo-wrap{
+  width:108px;height:108px;margin:0 auto 18px;border-radius:22px;overflow:hidden;
+  background:var(--light-blue); border:3px solid var(--gold-soft); box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-wrap img{width:100%;height:100%;object-fit:cover}
+.photo-wrap svg{width:52px;height:52px;color:var(--navy-3);opacity:.55}
+.name{font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:.01em;color:var(--navy);margin:0 0 6px}
+.role{font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-2);font-weight:700;margin:0 0 4px}
+.role-tagline{font-size:.82rem;color:var(--slate);margin:0 0 10px;font-weight:500}
+.location{font-size:.85rem;color:var(--slate-2);margin:5px 0 0;display:flex;align-items:center;justify-content:center;gap:5px}
+.location svg{width:13px;height:13px}
+.divider{width:44px;height:2px;background:var(--gold-soft);border:none;margin:20px auto}
+.contact-row{display:flex;align-items:center;justify-content:center;gap:9px;font-size:.9rem;color:var(--navy-2);margin:7px 0;font-weight:500}
+.contact-row a{color:inherit;text-decoration:none}
+.contact-row a:hover{text-decoration:underline}
+.contact-icon{width:26px;height:26px;border-radius:50%;background:var(--pale-blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:13px;height:13px;color:var(--navy-3)}
+.cta-row{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.btn{width:100%;padding:14px 20px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;border:none;letter-spacing:.02em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--navy);box-shadow:var(--shadow-sm)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-secondary{background:var(--white);color:var(--navy);border:1.5px solid var(--navy)}
+.btn-secondary:hover{background:var(--light-blue)}
+
+/* ---------- MODAL SHELL (shared) ---------- */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(9,20,38,.55);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.overlay.open{opacity:1;pointer-events:auto}
+.panel{background:var(--soft-gray);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;
+  transform:translateY(14px) scale(.98);transition:transform .25s ease}
+.overlay.open .panel{transform:translateY(0) scale(1)}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s ease,transform .15s ease;flex-shrink:0}
+.icon-btn:hover{background:rgba(255,255,255,.25);transform:rotate(90deg)}
+.icon-btn svg{width:16px;height:16px}
+
+/* ---------- CV / PORTFOLIO MODAL ---------- */
+#cvModal .panel{width:min(1040px,100%);height:min(90vh,920px);display:flex}
+.cv-nav{width:225px;flex-shrink:0;background:var(--navy);color:#fff;padding:26px 16px;display:flex;flex-direction:column;overflow-y:auto}
+.cv-nav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cv-nav-head span{font-family:var(--serif);font-weight:600;font-size:.98rem}
+.cv-nav a{display:block;color:rgba(255,255,255,.72);text-decoration:none;font-size:.82rem;font-weight:600;
+  padding:9px 12px;border-radius:10px;margin-bottom:2px;border-left:3px solid transparent;transition:all .15s ease}
+.cv-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.cv-nav a.active{background:rgba(255,255,255,.09);color:#fff;border-left-color:var(--gold)}
+.cv-nav-mobile{display:none}
+.cv-body{flex:1;overflow-y:auto;padding:30px 40px 60px}
+.cv-section{scroll-margin-top:10px;margin-bottom:34px}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-2);font-weight:800;margin:0 0 8px}
+.cv-h{font-family:var(--serif);font-size:1.4rem;color:var(--navy);margin:0 0 16px;font-weight:600}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:22px 24px;margin-bottom:14px}
+.card p{margin:0 0 10px;line-height:1.65;color:var(--ink);font-size:.94rem}
+.card p:last-child{margin-bottom:0}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.row + .row{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
+.row-main strong{display:block;color:var(--navy);font-size:1rem;font-weight:700}
+.row-main span.sub{display:block;color:var(--slate);font-size:.86rem;margin-top:2px}
+.tag-line{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.subject-chip{background:var(--pale-blue);color:var(--navy-2);font-size:.78rem;font-weight:600;padding:4px 11px;border-radius:999px}
+.doc-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--light-blue);
+  color:var(--navy-2);font-weight:700;font-size:.82rem;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s ease}
+.doc-btn:hover{background:var(--navy);color:#fff}
+.doc-btn svg{width:13px;height:13px}
+ul.bullets{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:.94rem;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--pale-blue);color:var(--navy-2);font-weight:700;font-size:.84rem;padding:8px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:13px;height:13px}
+.sub-heading{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.02rem;color:var(--navy-2);font-weight:600;margin:0 0 10px}
+.sub-heading svg{width:16px;height:16px;color:var(--gold-2)}
+.portfolio-group{margin-bottom:16px}
+.portfolio-group:last-child{margin-bottom:0}
+
+/* ---------- DOC / MEDIA VIEWER MODAL ---------- */
+#docModal .panel{width:min(820px,100%);max-height:92vh;display:flex;flex-direction:column}
+.doc-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.doc-head-title{font-family:var(--serif);font-size:1.02rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-controls{display:flex;align-items:center;gap:8px}
+.doc-controls button{background:rgba(255,255,255,.12);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease}
+.doc-controls button:hover{background:rgba(255,255,255,.25)}
+.doc-controls button:disabled{opacity:.35;cursor:not-allowed}
+.doc-controls button svg{width:14px;height:14px}
+.doc-page-ind{font-size:.78rem;color:rgba(255,255,255,.8);min-width:44px;text-align:center}
+.doc-body{flex:1;overflow:auto;background:var(--soft-gray);padding:22px;display:flex;align-items:flex-start;justify-content:center}
+.doc-body img{border-radius:8px;box-shadow:var(--shadow-md);transition:transform .2s ease}
+.doc-body video{width:100%;max-width:720px;border-radius:8px;box-shadow:var(--shadow-md);background:#000;align-self:center}
+
+/* ---------- EDIT FAB + PANEL ---------- */
+.edit-fab{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--navy);
+  color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow-md);opacity:.5;display:flex;align-items:center;justify-content:center;
+  transition:opacity .2s ease,transform .2s ease;z-index:900}
+.edit-fab:hover{opacity:1;transform:scale(1.06)}
+.edit-fab svg{width:18px;height:18px}
+#editModal .panel{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column}
+.edit-head{background:var(--navy);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+.edit-head-title{font-family:var(--serif);font-size:1.05rem;font-weight:600}
+.edit-body{padding:22px 24px;overflow-y:auto}
+.edit-note{background:var(--light-blue);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:.8rem;color:var(--navy-2);line-height:1.55;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.field input[type=text],.field input[type=email],.field input[type=tel]{
+  width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--ink)}
+.field input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.edit-group-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-2);font-weight:800;margin:22px 0 10px;padding-top:10px;border-top:1px solid var(--border)}
+.edit-group-title:first-child{margin-top:0;padding-top:0;border-top:none}
+.slot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.slot-row:last-child{border-bottom:none}
+.slot-name{font-size:.86rem;font-weight:600;color:var(--ink);flex:1}
+.slot-status{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:8px}
+.slot-status.ok{background:#E4F3E9;color:#2C7A4B}
+.slot-status.pending{background:var(--pale-blue);color:var(--slate-2)}
+.file-btn{font-size:.76rem;font-weight:700;color:var(--navy-2);background:var(--light-blue);border:none;border-radius:7px;padding:6px 11px;cursor:pointer}
+.file-btn:hover{background:var(--gold-soft)}
+.clear-btn{font-size:.72rem;color:var(--slate-2);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:6px}
+.edit-foot{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:#fff}
+.btn-mini{padding:10px 20px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;border:none}
+.btn-mini.save{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--navy)}
+.btn-mini.cancel{background:var(--soft-gray);color:var(--slate);border:1px solid var(--border)}
+.photo-edit-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.photo-edit-preview{width:64px;height:64px;border-radius:14px;background:var(--light-blue);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.photo-edit-preview img{width:100%;height:100%;object-fit:cover}
+.photo-edit-preview svg{width:28px;height:28px;color:var(--navy-3);opacity:.5}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:760px){
+  #cvModal .panel{flex-direction:column;height:94vh}
+  .cv-nav{display:none}
+  .cv-nav-mobile{display:flex;gap:6px;overflow-x:auto;background:var(--navy);padding:12px 14px;flex-shrink:0}
+  .cv-nav-mobile a{flex-shrink:0;color:rgba(255,255,255,.75);text-decoration:none;font-size:.76rem;font-weight:700;
+    padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);white-space:nowrap}
+  .cv-nav-mobile a.active{background:var(--gold);color:var(--navy)}
+  .cv-body{padding:24px 18px 50px}
+  .cv-h{font-size:1.2rem}
+  .id-card{padding:38px 26px 30px}
+}
+@media (max-width:480px){
+  .row{flex-direction:column;align-items:stretch}
+  .doc-btn{align-self:flex-start}
+}
+
+/* ---------- PRINT ---------- */
+#printArea{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#16233A;font-family:var(--sans);padding:40px}
+@media print{
+  body > *:not(#printArea){display:none !important}
+  #printArea{position:static !important;left:auto !important;width:auto !important}
+}
+.pr-header{border-bottom:3px solid #0B2545;padding-bottom:14px;margin-bottom:18px}
+.pr-name{font-family:var(--serif);font-size:1.7rem;color:#0B2545;margin:0;font-weight:700}
+.pr-role{color:#AD8A48;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:4px 0}
+.pr-meta{font-size:.85rem;color:#5C6B7E;margin:2px 0}
+.pr-h{font-family:var(--serif);color:#0B2545;font-size:1.05rem;border-bottom:1px solid #E3E9F1;padding-bottom:4px;margin:20px 0 8px}
+.pr-body p,.pr-body li{font-size:.86rem;line-height:1.6;color:#16233A}
+.pr-body ul{margin:4px 0;padding-left:18px}
+.pr-row{margin-bottom:8px}
+.pr-row b{color:#0B2545}
+</style>
+</head>
+<body>
+
+<svg class="bg-pattern" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g fill="none" stroke="#0B2545" stroke-width="1.4" opacity="0.055">
+    <!-- camera aperture -->
+    <circle cx="180" cy="150" r="46"/>
+    <path d="M180 104a46 46 0 0 1 40 23l-40 23z"/>
+    <path d="M226 150a46 46 0 0 1 -20 38l-20-38z"/>
+    <path d="M160 188a46 46 0 0 1 -26-38l26 0z"/>
+    <!-- film strip -->
+    <rect x="1260" y="70" width="140" height="200" rx="10"/>
+    <line x1="1260" y1="100" x2="1400" y2="100"/><line x1="1260" y1="240" x2="1400" y2="240"/>
+    <rect x="1272" y="82" width="10" height="10"/><rect x="1378" y="82" width="10" height="10"/>
+    <rect x="1272" y="248" width="10" height="10"/><rect x="1378" y="248" width="10" height="10"/>
+    <!-- pen nib -->
+    <path d="M100 760 l40 -110 l40 110 l-40 30z"/><line x1="140" y1="650" x2="140" y2="740"/>
+    <!-- sound wave -->
+    <line x1="1420" y1="820" x2="1420" y2="900"/>
+    <line x1="1450" y1="790" x2="1450" y2="930"/>
+    <line x1="1480" y1="760" x2="1480" y2="960"/>
+    <line x1="1510" y1="800" x2="1510" y2="920"/>
+    <line x1="1540" y1="840" x2="1540" y2="880"/>
+  </g>
+</svg>
+
+<!-- ================= HOME ================= -->
+<main id="home">
+  <div class="id-card">
+    <div class="photo-wrap" id="photoWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+    </div>
+    <h1 class="name">MARWAN MOHAMED AHMED</h1>
+    <p class="role">Creative Media &amp; Content Creator</p>
+    <p class="role-tagline">Videographer &middot; Photographer &middot; Creative Writer</p>
+    <p class="location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      Burao, Somaliland
+    </p>
+    <hr class="divider">
+    <div id="phoneRow" class="contact-row" hidden>
+      <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .5 3 .7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span id="phoneText"></span>
+    </div>
+    <div id="emailRow" class="contact-row" hidden>
+      <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></span>
+      <span id="emailText"></span>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-primary" id="openCvBtn">VIEW PORTFOLIO</button>
+      <button class="btn btn-secondary" id="downloadBtn">DOWNLOAD PDF</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PORTFOLIO MODAL ================= -->
+<div class="overlay" id="cvModal" aria-hidden="true">
+  <div class="panel">
+    <nav class="cv-nav">
+      <div class="cv-nav-head">
+        <span>Marwan's Portfolio</span>
+        <button class="icon-btn" id="closeCv" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="#about" class="cv-link">About</a>
+      <a href="#education" class="cv-link">Education</a>
+      <a href="#portfolio" class="cv-link">Portfolio</a>
+      <a href="#leadership" class="cv-link">Leadership</a>
+      <a href="#achievements" class="cv-link">Achievements</a>
+      <a href="#skills" class="cv-link">Skills</a>
+      <a href="#languages" class="cv-link">Languages</a>
+    </nav>
+    <div class="cv-nav-mobile">
+      <a href="#about" class="cv-link">About</a>
+      <a href="#education" class="cv-link">Education</a>
+      <a href="#portfolio" class="cv-link">Portfolio</a>
+      <a href="#leadership" class="cv-link">Leadership</a>
+      <a href="#achievements" class="cv-link">Achievements</a>
+      <a href="#skills" class="cv-link">Skills</a>
+      <a href="#languages" class="cv-link">Languages</a>
+    </div>
+    <div class="cv-body" id="cvBody">
+
+      <section class="cv-section" id="about">
+        <p class="eyebrow">Profile</p>
+        <h2 class="cv-h">About Me</h2>
+        <div class="card">
+          <p>I am a creative and motivated media enthusiast with an interest in videography, photography, creative writing, and digital content creation. I enjoy capturing meaningful moments, producing engaging visual content, and expressing ideas through storytelling and poetry. I am eager to contribute creativity, professionalism, and dedication to support the school&rsquo;s communication and media activities.</p>
+        </div>
+      </section>
+
+      <section class="cv-section" id="education">
+        <p class="eyebrow">Academic Background</p>
+        <h2 class="cv-h">Education</h2>
+        <div class="card">
+          <div class="row">
+            <div class="row-main">
+              <strong>Advanced Level (A-Level)</strong>
+              <span class="sub">Pharo Secondary School Sheikh</span>
+              <div class="tag-line"><span class="subject-chip">Biology</span><span class="subject-chip">Chemistry</span></div>
+            </div>
+            <div data-slot="aLevelCert"></div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <strong>Ordinary Level (O-Level)</strong>
+              <span class="sub">Pharo Secondary School Sheikh</span>
+            </div>
+            <div data-slot="oLevelCert"></div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <strong>Official Student Transcript</strong>
+              <span class="sub">Form 1 &ndash; Form 4</span>
+            </div>
+            <div data-slot="transcript"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="portfolio">
+        <p class="eyebrow">Showcase</p>
+        <h2 class="cv-h">Creative Portfolio</h2>
+        <div class="card">
+          <div class="portfolio-group">
+            <p class="sub-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Video Projects</p>
+            <div class="row"><div class="row-main"><strong>School Event Videos</strong></div><div data-slot="pfVideoSchoolEvents"></div></div>
+            <div class="row"><div class="row-main"><strong>Promotional Videos</strong></div><div data-slot="pfVideoPromo"></div></div>
+            <div class="row"><div class="row-main"><strong>Interviews</strong></div><div data-slot="pfVideoInterviews"></div></div>
+            <div class="row"><div class="row-main"><strong>Short Documentaries</strong></div><div data-slot="pfVideoDocumentaries"></div></div>
+          </div>
+          <div class="portfolio-group">
+            <p class="sub-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Photography</p>
+            <div class="row"><div class="row-main"><strong>School Activities</strong></div><div data-slot="pfPhotoActivities"></div></div>
+            <div class="row"><div class="row-main"><strong>Events</strong></div><div data-slot="pfPhotoEvents"></div></div>
+            <div class="row"><div class="row-main"><strong>Portrait Photography</strong></div><div data-slot="pfPhotoPortrait"></div></div>
+            <div class="row"><div class="row-main"><strong>Campus Photography</strong></div><div data-slot="pfPhotoCampus"></div></div>
+          </div>
+          <div class="portfolio-group">
+            <p class="sub-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Poetry &amp; Creative Writing</p>
+            <div class="row"><div class="row-main"><strong>Poetry</strong></div><div data-slot="pfPoetryPoetry"></div></div>
+            <div class="row"><div class="row-main"><strong>Articles</strong></div><div data-slot="pfPoetryArticles"></div></div>
+            <div class="row"><div class="row-main"><strong>Creative Stories</strong></div><div data-slot="pfPoetryStories"></div></div>
+            <div class="row"><div class="row-main"><strong>School Content</strong></div><div data-slot="pfPoetrySchoolContent"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="leadership">
+        <p class="eyebrow">Beyond the Camera</p>
+        <h2 class="cv-h">Leadership &amp; Community Contributions</h2>
+        <div class="card">
+          <div class="row">
+            <div class="row-main"><strong>Chairman</strong><span class="sub">ICT Media and Society Club</span></div>
+            <div data-slot="ictEvidence"></div>
+          </div>
+          <div class="row">
+            <div class="row-main"><strong>Speaker</strong><span class="sub">Students&rsquo; Parliament</span></div>
+            <div data-slot="parliamentEvidence"></div>
+          </div>
+          <div class="row">
+            <div class="row-main"><strong>Head</strong><span class="sub">Examination Department</span></div>
+            <div data-slot="examHeadEvidence"></div>
+          </div>
+          <div class="row">
+            <div class="row-main"><strong>Head</strong><span class="sub">Networking Department</span></div>
+            <div data-slot="networkingHeadEvidence"></div>
+          </div>
+          <div class="row">
+            <div class="row-main"><strong>Head</strong><span class="sub">Activities</span></div>
+            <div data-slot="activitiesHeadEvidence"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="achievements">
+        <p class="eyebrow">Recognition</p>
+        <h2 class="cv-h">Achievements</h2>
+        <div class="card">
+          <div class="row"><div class="row-main"><strong>Volunteer Certificate</strong></div><div data-slot="volunteerEvidence"></div></div>
+          <div class="row"><div class="row-main"><strong>Best Active Member</strong></div><div data-slot="bestMemberEvidence"></div></div>
+          <div class="row"><div class="row-main"><strong>Journalist of the Year</strong></div><div data-slot="journalistEvidence"></div></div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="skills">
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="cv-h">Skills</h2>
+        <div class="card">
+          <div class="chips">
+            <span class="chip">Video Recording</span><span class="chip">Photography</span><span class="chip">Video Editing</span>
+            <span class="chip">Creative Writing</span><span class="chip">Poetry Writing</span><span class="chip">Storytelling</span>
+            <span class="chip">Social Media Content Creation</span><span class="chip">Canva</span><span class="chip">Adobe Photoshop</span>
+            <span class="chip">Microsoft Word</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft PowerPoint</span>
+            <span class="chip">AI Tools</span><span class="chip">Communication</span><span class="chip">Teamwork</span>
+            <span class="chip">Creativity</span><span class="chip">Time Management</span><span class="chip">Basic ICT Skills</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="languages">
+        <p class="eyebrow">Communication</p>
+        <h2 class="cv-h">Languages</h2>
+        <div class="card">
+          <div class="chips">
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>Somali</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>English</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= DOCUMENT / MEDIA VIEWER MODAL ================= -->
+<div class="overlay" id="docModal" aria-hidden="true">
+  <div class="panel">
+    <div class="doc-head">
+      <span class="doc-head-title" id="docTitle">Document</span>
+      <div class="doc-controls">
+        <button id="docPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span class="doc-page-ind" id="docPageInd">1/1</span>
+        <button id="docNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button id="docZoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+        <button id="docZoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+        <button class="icon-btn" id="closeDoc" aria-label="Close" style="background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="doc-body" id="docBody">
+      <img id="docImg" alt="">
+      <video id="docVideo" controls style="display:none"></video>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT FAB + PANEL ================= -->
+<button class="edit-fab" id="editFab" title="Manage page (owner only)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+</button>
+
+<div class="overlay" id="editModal" aria-hidden="true">
+  <div class="panel">
+    <div class="edit-head">
+      <span class="edit-head-title">Manage Page Content</span>
+      <button class="icon-btn" id="closeEdit" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="edit-body" id="editBody">
+      <div class="edit-note">Changes here save to this site's shared storage and appear for every visitor immediately &mdash; no code changes needed. This only works while the page runs inside a Claude.ai artifact; on GitHub Pages or any plain web host there's no storage backend, so this panel stays hidden there. Note too: Video Projects items aren't editable here since video files are too large for this storage system &mdash; add those by placing files in <code>assets/videos</code> and asking Claude to wire them in. Also, this passphrase lock is a basic deterrent only, not real security.</div>
+
+      <div class="edit-group-title">Profile</div>
+      <div class="photo-edit-row">
+        <div class="photo-edit-preview" id="photoPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>
+        <div>
+          <button class="file-btn" id="photoUploadBtn">Upload photo</button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="field"><label>Phone number</label><input type="tel" id="phoneInput" placeholder="e.g. +252 63 xxx xxxx"></div>
+      <div class="field"><label>Email address</label><input type="email" id="emailInput" placeholder="e.g. marwan@example.com"></div>
+
+      <div class="edit-group-title">Education documents</div>
+      <div id="slotsEducation"></div>
+      <div class="edit-group-title">Portfolio &mdash; Photography</div>
+      <div id="slotsPhotography"></div>
+      <div class="edit-group-title">Portfolio &mdash; Poetry &amp; Writing</div>
+      <div id="slotsPoetry"></div>
+      <div class="edit-group-title">Leadership evidence</div>
+      <div id="slotsLeadership"></div>
+      <div class="edit-group-title">Achievement evidence</div>
+      <div id="slotsAchievements"></div>
+    </div>
+    <div class="edit-foot">
+      <button class="btn-mini cancel" id="cancelEdit">Cancel</button>
+      <button class="btn-mini save" id="saveEdit">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRINT-ONLY VERSION ================= -->
+<div id="printArea">
+  <div class="pr-header">
+    <p class="pr-name">Marwan Mohamed Ahmed</p>
+    <p class="pr-role">Creative Media &amp; Content Creator</p>
+    <p class="pr-meta">Videographer &middot; Photographer &middot; Creative Writer &middot; Burao, Somaliland</p>
+    <p class="pr-meta" id="prContact"></p>
+  </div>
+  <div class="pr-body">
+    <p class="pr-h">About</p>
+    <p>I am a creative and motivated media enthusiast with an interest in videography, photography, creative writing, and digital content creation. I enjoy capturing meaningful moments, producing engaging visual content, and expressing ideas through storytelling and poetry. I am eager to contribute creativity, professionalism, and dedication to support the school&rsquo;s communication and media activities.</p>
+
+    <p class="pr-h">Education</p>
+    <div class="pr-row"><b>Advanced Level (A-Level)</b> &mdash; Pharo Secondary School Sheikh (Biology, Chemistry)</div>
+    <div class="pr-row"><b>Ordinary Level (O-Level)</b> &mdash; Pharo Secondary School Sheikh</div>
+    <div class="pr-row"><b>Official Student Transcript</b> &mdash; Form 1&ndash;4, Pharo Secondary School Sheikh</div>
+
+    <p class="pr-h">Creative Portfolio</p>
+    <p>Video Projects, Photography, and Poetry &amp; Creative Writing samples are available in the online portfolio.</p>
+
+    <p class="pr-h">Leadership &amp; Community Contributions</p>
+    <ul>
+      <li>Chairman &mdash; ICT Media and Society Club</li>
+      <li>Speaker &mdash; Students&rsquo; Parliament</li>
+      <li>Head &mdash; Examination Department</li>
+      <li>Head &mdash; Networking Department</li>
+      <li>Head &mdash; Activities</li>
+    </ul>
+
+    <p class="pr-h">Achievements</p>
+    <ul><li>Volunteer Certificate</li><li>Best Active Member</li><li>Journalist of the Year</li></ul>
+
+    <p class="pr-h">Skills</p>
+    <p>Video Recording, Photography, Video Editing, Creative Writing, Poetry Writing, Storytelling, Social Media Content Creation, Canva, Adobe Photoshop, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, AI Tools, Communication, Teamwork, Creativity, Time Management, Basic ICT Skills</p>
+
+    <p class="pr-h">Languages</p>
+    <p>Somali, English</p>
+  </div>
+</div>
+
+<script>
+/* ============ DEFAULT DOCUMENTS (relative paths — real, uploaded files) ============ */
+const DEFAULT_DOCS = {
+  transcript: ["assets/images/transcript-1.jpg", "assets/images/transcript-2.jpg"],
+  volunteerEvidence: ["assets/images/volunteer-certificate.jpg"],
+  bestMemberEvidence: ["assets/images/best-active-member-certificate.jpg"]
+};
+const DEFAULT_PHOTO = "assets/images/profile-photo.jpg";
+const DEFAULT_PHONE = "+252 63 4693904";
+const DEFAULT_EMAIL = "marwanshine81@gmail.com";
+
+const DOC_SLOTS = [
+  {id:'aLevelCert', label:'A-Level Certificate', group:'Education', title:'A-Level Certificate \u2014 Marwan Mohamed Ahmed', btnLabel:'View Certificate', type:'image', editable:true},
+  {id:'oLevelCert', label:'O-Level Certificate', group:'Education', title:'O-Level Certificate \u2014 Marwan Mohamed Ahmed', btnLabel:'View Certificate', type:'image', editable:true},
+  {id:'transcript', label:'Official Student Transcript', group:'Education', title:'Official Student Transcript \u2014 Marwan Mohamed Ahmed', btnLabel:'View Transcript', type:'image', editable:true},
+
+  {id:'pfVideoSchoolEvents', label:'School Event Videos', group:'Video Projects', title:'School Event Videos', btnLabel:'\u25b6 Watch Video', type:'video', editable:false},
+  {id:'pfVideoPromo', label:'Promotional Videos', group:'Video Projects', title:'Promotional Videos', btnLabel:'\u25b6 Watch Video', type:'video', editable:false},
+  {id:'pfVideoInterviews', label:'Interviews', group:'Video Projects', title:'Interviews', btnLabel:'\u25b6 Watch Video', type:'video', editable:false},
+  {id:'pfVideoDocumentaries', label:'Short Documentaries', group:'Video Projects', title:'Short Documentaries', btnLabel:'\u25b6 Watch Video', type:'video', editable:false},
+
+  {id:'pfPhotoActivities', label:'School Activities', group:'Photography', title:'School Activities', btnLabel:'\ud83d\uddbc View Gallery', type:'image', editable:true},
+  {id:'pfPhotoEvents', label:'Events', group:'Photography', title:'Events', btnLabel:'\ud83d\uddbc View Gallery', type:'image', editable:true},
+  {id:'pfPhotoPortrait', label:'Portrait Photography', group:'Photography', title:'Portrait Photography', btnLabel:'\ud83d\uddbc View Gallery', type:'image', editable:true},
+  {id:'pfPhotoCampus', label:'Campus Photography', group:'Photography', title:'Campus Photography', btnLabel:'\ud83d\uddbc View Gallery', type:'image', editable:true},
+
+  {id:'pfPoetryPoetry', label:'Poetry', group:'Poetry', title:'Poetry', btnLabel:'\ud83d\udcd6 Read', type:'image', editable:true},
+  {id:'pfPoetryArticles', label:'Articles', group:'Poetry', title:'Articles', btnLabel:'\ud83d\udcd6 Read', type:'image', editable:true},
+  {id:'pfPoetryStories', label:'Creative Stories', group:'Poetry', title:'Creative Stories', btnLabel:'\ud83d\udcd6 Read', type:'image', editable:true},
+  {id:'pfPoetrySchoolContent', label:'School Content', group:'Poetry', title:'School Content', btnLabel:'\ud83d\udcd6 Read', type:'image', editable:true},
+
+  {id:'ictEvidence', label:'ICT Media and Society Club (Chairman)', group:'Leadership', title:'Evidence \u2014 ICT Media and Society Club', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'parliamentEvidence', label:'Students\u2019 Parliament (Speaker)', group:'Leadership', title:'Evidence \u2014 Students\u2019 Parliament', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'examHeadEvidence', label:'Examination Department (Head)', group:'Leadership', title:'Evidence \u2014 Examination Department', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'networkingHeadEvidence', label:'Networking Department (Head)', group:'Leadership', title:'Evidence \u2014 Networking Department', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'activitiesHeadEvidence', label:'Activities (Head)', group:'Leadership', title:'Evidence \u2014 Activities', btnLabel:'View Evidence', type:'image', editable:true},
+
+  {id:'volunteerEvidence', label:'Volunteer Certificate', group:'Achievements', title:'Volunteer Certificate', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'bestMemberEvidence', label:'Best Active Member', group:'Achievements', title:'Best Active Member', btnLabel:'View Evidence', type:'image', editable:true},
+  {id:'journalistEvidence', label:'Journalist of the Year', group:'Achievements', title:'Journalist of the Year', btnLabel:'View Evidence', type:'image', editable:true}
+];
+
+let state = { photo:null, phone:'', email:'', docs:{} };
+let ownerUnlocked = false;
+let storageAvailable = (typeof window.storage !== 'undefined');
+
+/* ---------- storage helpers ---------- */
+async function getShared(key){
+  try{ const r = await window.storage.get(key, true); return r ? JSON.parse(r.value) : null; }
+  catch(e){ return null; }
+}
+async function setShared(key, obj){
+  try{ return await window.storage.set(key, JSON.stringify(obj), true); }
+  catch(e){ console.error('storage error', e); return null; }
+}
+function simpleHash(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  return h.toString(16);
+}
+
+/* ---------- init ---------- */
+async function init(){
+  document.getElementById('editFab').style.display = storageAvailable ? 'flex' : 'none';
+  const profile = storageAvailable ? await getShared('cv-profile') : null;
+  const docsOverride = storageAvailable ? await getShared('cv-documents') : null;
+  state.photo = profile && profile.photo ? profile.photo : DEFAULT_PHOTO;
+  state.phone = profile && profile.phone ? profile.phone : DEFAULT_PHONE;
+  state.email = profile && profile.email ? profile.email : DEFAULT_EMAIL;
+  state.docs = docsOverride || {};
+  render();
+}
+
+function docFor(slotId){
+  if(state.docs[slotId] && state.docs[slotId].length) return state.docs[slotId];
+  if(DEFAULT_DOCS[slotId]) return DEFAULT_DOCS[slotId];
+  return null;
+}
+
+function render(){
+  const photoWrap = document.getElementById('photoWrap');
+  if(state.photo){
+    photoWrap.innerHTML = '<img src="'+state.photo+'" alt="Marwan Mohamed Ahmed">';
+  } else {
+    photoWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>';
+  }
+  const phoneRow = document.getElementById('phoneRow');
+  const emailRow = document.getElementById('emailRow');
+  if(state.phone){
+    phoneRow.hidden = false;
+    document.getElementById('phoneText').innerHTML = '<a href="tel:'+state.phone.replace(/\s+/g,'')+'">'+state.phone+'</a>';
+  } else { phoneRow.hidden = true; }
+  if(state.email){
+    emailRow.hidden = false;
+    document.getElementById('emailText').innerHTML = '<a href="mailto:'+state.email+'">'+state.email+'</a>';
+  } else { emailRow.hidden = true; }
+  let contactBits = [];
+  if(state.phone) contactBits.push(state.phone);
+  if(state.email) contactBits.push(state.email);
+  document.getElementById('prContact').textContent = contactBits.join(' \u00b7 ');
+
+  DOC_SLOTS.forEach(slot=>{
+    const holder = document.querySelector('[data-slot="'+slot.id+'"]');
+    if(!holder) return;
+    const doc = docFor(slot.id);
+    if(doc){
+      holder.innerHTML = '<button class="doc-btn" type="button"><span>'+slot.btnLabel+'</span></button>';
+      holder.querySelector('button').addEventListener('click', ()=>openDoc(slot.id));
+    } else {
+      holder.innerHTML = '';
+    }
+  });
+
+  document.getElementById('phoneInput').value = state.phone;
+  document.getElementById('emailInput').value = state.email;
+  const pp = document.getElementById('photoPreview');
+  pp.innerHTML = state.photo ? '<img src="'+state.photo+'">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>';
+
+  renderEditSlots();
+}
+
+/* ---------- edit panel slot list (image-editable slots only) ---------- */
+function renderEditSlots(){
+  const groupMap = {Education:'slotsEducation', Photography:'slotsPhotography', Poetry:'slotsPoetry', Leadership:'slotsLeadership', Achievements:'slotsAchievements'};
+  Object.values(groupMap).forEach(id=>document.getElementById(id).innerHTML='');
+  DOC_SLOTS.filter(s=>s.editable).forEach(slot=>{
+    const container = document.getElementById(groupMap[slot.group]);
+    if(!container) return;
+    const has = !!docFor(slot.id);
+    const row = document.createElement('div');
+    row.className = 'slot-row';
+    row.innerHTML =
+      '<span class="slot-name">'+slot.label+'</span>'+
+      '<span class="slot-status '+(has?'ok':'pending')+'">'+(has?'Uploaded':'Pending')+'</span>'+
+      '<button class="file-btn" data-upload="'+slot.id+'">Upload</button>'+
+      (state.docs[slot.id] ? '<button class="clear-btn" data-clear="'+slot.id+'">Clear</button>' : '');
+    container.appendChild(row);
+  });
+  bindEditSlotEvents();
+}
+function bindEditSlotEvents(){
+  document.querySelectorAll('[data-upload]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const slotId = btn.getAttribute('data-upload');
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*'; input.multiple = true;
+      input.onchange = async ()=>{
+        if(!input.files.length) return;
+        const urls = [];
+        for(const f of input.files){ urls.push(await fileToCompressedDataURL(f)); }
+        state.docs[slotId] = urls;
+        renderEditSlots();
+      };
+      input.click();
+    };
+  });
+  document.querySelectorAll('[data-clear]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const slotId = btn.getAttribute('data-clear');
+      delete state.docs[slotId];
+      renderEditSlots();
+    };
+  });
+}
+
+function fileToCompressedDataURL(file, maxW=1400, quality=0.82){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const scale = Math.min(1, maxW/img.width);
+        const w = Math.round(img.width*scale), h = Math.round(img.height*scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- Portfolio modal ---------- */
+const cvModal = document.getElementById('cvModal');
+document.getElementById('openCvBtn').addEventListener('click', ()=>{
+  cvModal.classList.add('open'); cvModal.setAttribute('aria-hidden','false');
+  document.getElementById('closeCv').focus();
+});
+function closeCvModal(){ cvModal.classList.remove('open'); cvModal.setAttribute('aria-hidden','true'); }
+document.getElementById('closeCv').addEventListener('click', closeCvModal);
+cvModal.addEventListener('click', (e)=>{ if(e.target===cvModal) closeCvModal(); });
+
+document.querySelectorAll('.cv-link').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+const cvBody = document.getElementById('cvBody');
+cvBody.addEventListener('scroll', ()=>{
+  let current = 'about';
+  document.querySelectorAll('.cv-section').forEach(sec=>{
+    if(sec.getBoundingClientRect().top - cvBody.getBoundingClientRect().top < 80) current = sec.id;
+  });
+  document.querySelectorAll('.cv-link').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+current);
+  });
+});
+
+/* ---------- Document / media viewer modal ---------- */
+const docModal = document.getElementById('docModal');
+let currentDocPages = [], currentDocPage = 0, currentZoom = 1, currentType = 'image';
+function openDoc(slotId){
+  const slot = DOC_SLOTS.find(s=>s.id===slotId);
+  currentDocPages = docFor(slotId) || [];
+  currentDocPage = 0; currentZoom = 1; currentType = slot.type || 'image';
+  document.getElementById('docTitle').textContent = slot.title;
+  const isVideo = currentType === 'video';
+  document.getElementById('docZoomOut').style.display = isVideo ? 'none' : 'flex';
+  document.getElementById('docZoomIn').style.display = isVideo ? 'none' : 'flex';
+  renderDocPage();
+  docModal.classList.add('open'); docModal.setAttribute('aria-hidden','false');
+}
+function renderDocPage(){
+  const img = document.getElementById('docImg');
+  const video = document.getElementById('docVideo');
+  const src = currentDocPages[currentDocPage] || '';
+  if(currentType === 'video'){
+    img.style.display = 'none';
+    video.style.display = 'block';
+    video.src = src;
+    video.load();
+  } else {
+    video.pause(); video.removeAttribute('src'); video.style.display = 'none';
+    img.style.display = 'block';
+    img.src = src;
+    img.alt = document.getElementById('docTitle').textContent + ' (page ' + (currentDocPage+1) + ')';
+    img.style.transform = 'scale('+currentZoom+')';
+  }
+  document.getElementById('docPageInd').textContent = (currentDocPage+1)+'/'+currentDocPages.length;
+  document.getElementById('docPrev').disabled = currentDocPage===0;
+  document.getElementById('docNext').disabled = currentDocPage>=currentDocPages.length-1;
+}
+document.getElementById('docPrev').addEventListener('click', ()=>{ if(currentDocPage>0){currentDocPage--; currentZoom=1; renderDocPage();} });
+document.getElementById('docNext').addEventListener('click', ()=>{ if(currentDocPage<currentDocPages.length-1){currentDocPage++; currentZoom=1; renderDocPage();} });
+document.getElementById('docZoomIn').addEventListener('click', ()=>{ currentZoom = Math.min(3, currentZoom+0.25); renderDocPage(); });
+document.getElementById('docZoomOut').addEventListener('click', ()=>{ currentZoom = Math.max(0.5, currentZoom-0.25); renderDocPage(); });
+function closeDocModal(){
+  docModal.classList.remove('open'); docModal.setAttribute('aria-hidden','true');
+  const video = document.getElementById('docVideo');
+  video.pause();
+}
+document.getElementById('closeDoc').addEventListener('click', closeDocModal);
+docModal.addEventListener('click', (e)=>{ if(e.target===docModal) closeDocModal(); });
+
+/* ---------- global ESC handling ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape'){
+    if(docModal.classList.contains('open')) closeDocModal();
+    else if(editModal.classList.contains('open')) closeEditModal();
+    else if(cvModal.classList.contains('open')) closeCvModal();
+  }
+});
+
+/* ---------- Download PDF (print) ---------- */
+document.getElementById('downloadBtn').addEventListener('click', ()=>{ window.print(); });
+
+/* ---------- Edit / owner panel ---------- */
+const editModal = document.getElementById('editModal');
+function closeEditModal(){ editModal.classList.remove('open'); editModal.setAttribute('aria-hidden','true'); }
+document.getElementById('closeEdit').addEventListener('click', closeEditModal);
+document.getElementById('cancelEdit').addEventListener('click', async ()=>{ await init(); closeEditModal(); });
+editModal.addEventListener('click', (e)=>{ if(e.target===editModal) closeEditModal(); });
+
+document.getElementById('editFab').addEventListener('click', async ()=>{
+  if(!storageAvailable) return;
+  if(!ownerUnlocked){
+    const stored = await getShared('cv-owner-hash');
+    if(stored && stored.hash){
+      const attempt = window.prompt('Enter the page passphrase to manage content:');
+      if(attempt===null) return;
+      if(simpleHash(attempt) !== stored.hash){ alert('Incorrect passphrase.'); return; }
+    } else {
+      const p1 = window.prompt('No passphrase is set yet. Create one now to protect editing (anyone with it can edit this page):');
+      if(p1===null || p1.trim()==='') return;
+      const p2 = window.prompt('Confirm the passphrase:');
+      if(p2 !== p1){ alert('Passphrases did not match. Try again.'); return; }
+      await setShared('cv-owner-hash', {hash: simpleHash(p1)});
+    }
+    ownerUnlocked = true;
+  }
+  editModal.classList.add('open'); editModal.setAttribute('aria-hidden','false');
+});
+
+document.getElementById('photoUploadBtn').addEventListener('click', ()=>document.getElementById('photoInput').click());
+document.getElementById('photoInput').addEventListener('change', async (e)=>{
+  if(!e.target.files.length) return;
+  const url = await fileToCompressedDataURL(e.target.files[0], 500, 0.85);
+  state.photo = url;
+  document.getElementById('photoPreview').innerHTML = '<img src="'+url+'">';
+});
+
+document.getElementById('saveEdit').addEventListener('click', async ()=>{
+  state.phone = document.getElementById('phoneInput').value.trim();
+  state.email = document.getElementById('emailInput').value.trim();
+  await setShared('cv-profile', {photo: state.photo, phone: state.phone, email: state.email});
+  await setShared('cv-documents', state.docs);
+  render();
+  closeEditModal();
+});
+
+init();
+</script>
+</body>
+</html>
